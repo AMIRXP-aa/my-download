@@ -1,39 +1,252 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>سایت من</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMIR XP | مرکز دانلود برنامه</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:Tahoma;
-  background:#f1f5fb;
-  text-align:center;
-  padding:50px 15px;
+ font-family:Vazirmatn,sans-serif;
+ background:#080914;
+ color:white;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ width:450px;height:450px;
+ background:#713bff;
+ filter:blur(160px);
+ opacity:.22;
+ top:-180px;right:-130px;
+ z-index:-1;
+}
+body:after{
+ content:"";
+ position:fixed;
+ width:350px;height:350px;
+ background:#00c8ff;
+ filter:blur(160px);
+ opacity:.12;
+ bottom:-180px;left:-100px;
+ z-index:-1;
+}
+header{
+ padding:23px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#a68aff}
+.status{
+ color:#a9fbd0;
+ background:#153a2b;
+ padding:7px 13px;
+ border-radius:30px;
+ font-size:11px;
+}
+.hero{
+ text-align:center;
+ padding:75px 20px 50px;
+}
+.hero .tag{
+ display:inline-block;
+ padding:8px 17px;
+ border:1px solid #7851ff55;
+ background:#7851ff19;
+ border-radius:30px;
+ color:#bdaaff;
+ font-size:12px;
+ margin-bottom:22px;
+}
+.hero h1{
+ font-size:clamp(34px,7vw,65px);
+ font-weight:900;
+ line-height:1.5;
+}
+.hero h1 span{
+ background:linear-gradient(90deg,#9a79ff,#36d9ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero p{
+ color:#999bb5;
+ margin-top:15px;
+ font-size:14px;
+}
+.cards{
+ max-width:900px;
+ margin:auto;
+ padding:15px 20px 65px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:22px;
 }
 .card{
-  max-width:500px;
-  margin:auto;
-  padding:30px;
-  background:white;
-  border-radius:20px;
-  box-shadow:0 10px 35px #0001;
+ position:relative;
+ overflow:hidden;
+ background:linear-gradient(145deg,#191a30,#10111f);
+ border:1px solid #ffffff13;
+ border-radius:25px;
+ padding:25px;
+ transition:.35s;
+ animation:appear .8s ease both;
 }
-h1{color:#2563eb}
-button{
-  background:#2563eb;
-  color:white;
-  border:0;
-  padding:12px 25px;
-  border-radius:10px;
+.card:nth-child(2){animation-delay:.15s}
+.card:hover{
+ transform:translateY(-9px);
+ border-color:#9673ff88;
+ box-shadow:0 20px 60px #693dff22;
+}
+.card:before{
+ content:"";
+ position:absolute;
+ width:150px;height:150px;
+ background:#8256ff;
+ filter:blur(100px);
+ opacity:.25;
+ top:-60px;left:-30px;
+}
+.app-icon{
+ width:85px;height:85px;
+ border-radius:23px;
+ display:grid;
+ place-items:center;
+ font-size:43px;
+ margin-bottom:22px;
+ box-shadow:0 10px 30px #0005;
+}
+.icon1{background:linear-gradient(135deg,#673dff,#bd7bff)}
+.icon2{background:linear-gradient(135deg,#087dba,#32d7d0)}
+.card h2{font-size:22px;margin-bottom:9px}
+.card p{
+ color:#a3a5bb;
+ font-size:13px;
+ line-height:2;
+ min-height:55px;
+}
+.info{
+ display:flex;
+ gap:8px;
+ margin:19px 0;
+ flex-wrap:wrap;
+}
+.info span{
+ background:#ffffff0b;
+ border:1px solid #ffffff0d;
+ padding:6px 11px;
+ border-radius:9px;
+ font-size:10px;
+ color:#c7c7d9;
+}
+.download{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ color:white;
+ padding:13px;
+ border-radius:13px;
+ font-weight:800;
+ font-size:14px;
+ background:linear-gradient(100deg,#7545ed,#a65cff);
+ transition:.25s;
+ box-shadow:0 8px 25px #804aff33;
+}
+.download:hover{filter:brightness(1.2);transform:scale(1.02)}
+.blue{background:linear-gradient(100deg,#087cc0,#18c8d0)}
+.section-title{
+ text-align:center;
+ color:#a8a9c0;
+ font-size:13px;
+ margin-bottom:20px;
+}
+footer{
+ text-align:center;
+ border-top:1px solid #ffffff12;
+ padding:25px;
+ color:#777991;
+ font-size:11px;
+}
+footer strong{color:#a98cff}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:500px){
+ header{padding:18px 20px}
+ .hero{padding-top:55px}
+ .cards{padding-left:17px;padding-right:17px}
 }
 </style>
 </head>
 <body>
-<div class="card">
-<h1>به سایت من خوش آمدید</h1>
-<p>این اولین سایت من است!</p>
-<button onclick="alert('سلام!')">کلیک کن</button>
-</div>
+
+<header>
+ <div class="logo">AMIR <span>XP.</span></div>
+ <div class="status">● مرکز دانلود</div>
+</header>
+
+<section class="hero">
+ <div class="tag">✦ OFFICIAL APPLICATIONS</div>
+ <h1>دنیای برنامه‌های<br><span>AMIR XP</span></h1>
+ <p>برنامه‌های اختصاصی را ببین و از مایکت دریافت کن.</p>
+</section>
+
+<div class="section-title">برنامه‌های منتشر شده</div>
+
+<section class="cards">
+
+ <article class="card">
+  <div class="app-icon icon1">
+   <svg width="55" height="55" viewBox="0 0 64 64" fill="none">
+    <rect x="7" y="7" width="50" height="50" rx="14" fill="#ffffff20"/>
+    <path d="M21 19H43L21 45H43" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg>
+  </div>
+  <h2>کد نوا</h2>
+  <p>محیطی برای کدنویسی و ویرایش کد با ابزارهای کاربردی.</p>
+  <div class="info">
+   <span>ابزار توسعه</span>
+   <span>اندروید</span>
+  </div>
+  <a class="download" href="https://myket.ir/app/cod.nva" target="_blank">
+   دانلود و نصب از مایکت ↗
+  </a>
+ </article>
+
+ <article class="card">
+  <div class="app-icon icon2">
+   <svg width="55" height="55" viewBox="0 0 64 64" fill="none">
+    <path d="M32 7L53 18V42L32 56L11 42V18L32 7Z" stroke="white" stroke-width="3"/>
+    <path d="M23 27L29 33L42 20" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19 43L27 36" stroke="white" stroke-width="3" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <h2>هک روبیکای جعلی</h2>
+  <p>صفحه معرفی برنامه و مشاهده اطلاعات آن در مایکت.</p>
+  <div class="info">
+   <span>برنامه اندرویدی</span>
+   <span>مایکت</span>
+  </div>
+  <a class="download blue" href="https://myket.ir/app/AMIRXP.qqhj" target="_blank">
+   دانلود و نصب از مایکت ↗
+  </a>
+ </article>
+
+</section>
+
+<footer>
+ساخته شده با ♥ توسط <strong>AMIR XP</strong>
+<br><br>
+© 2026 All Rights Reserved
+</footer>
+
 </body>
 </html>
